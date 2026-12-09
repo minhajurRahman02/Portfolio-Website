@@ -18,7 +18,7 @@ export const profile = {
     { label: 'Instagram', href: 'https://www.instagram.com/_min.haz_/', placeholder: 'instagram.com/…' },
     { label: 'Facebook', href: 'https://www.facebook.com/minhajur.rahman.984349/', placeholder: 'facebook.com/…' },
   ],
-  resume: '', // e.g. '/minhajur-rahman-cv.pdf'
+  resume: '/minhajur-rahman-cv.pdf', // e.g. '/minhajur-rahman-cv.pdf'
 };
 
 export const identities = [
