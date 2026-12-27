@@ -1,0 +1,928 @@
+{
+  "meta": {
+    "url": "https://minhajurrahman.vercel.app",
+    "title": "MD Minhajur Rahman",
+    "description": "Computer science student in Dhaka, working on vision-language models that use less energy, and on software people can rely on.",
+    "titles": {
+      "home": "",
+      "work": "Work",
+      "about": "About",
+      "blog": "Blog",
+      "interests": "Interests",
+      "contact": "Contact"
+    }
+  },
+  "profile": {
+    "name": "MD Minhajur Rahman",
+    "identities": [
+      "AI Enthusiast",
+      "Machine Learning Researcher",
+      "Software Engineer",
+      "MERN Stack Developer",
+      "Video Editor",
+      "Visual Storyteller"
+    ],
+    "availability": "Available for any project or research collaboration",
+    "email": "rminhajur02@gmail.com",
+    "timezone": "Asia/Dhaka",
+    "resume": "/minhajur-rahman-cv.pdf",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/minhajurRahman02"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/md-minhajur-rahman-a6581834a"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com/michael_myersX"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/_min.haz_/"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/minhajur.rahman.984349/"
+      }
+    ],
+    "photos": [
+      "/images/portrait.webp",
+      "/images/portrait-b.webp",
+      "/images/portrait-c.webp",
+      "/images/portrait-d.webp",
+      "/images/portrait-e.webp",
+      "/images/portrait-f.webp"
+    ]
+  },
+  "projects": [
+    {
+      "id": "ecovlm",
+      "zone": "research",
+      "title": "EcoVLM",
+      "sub": "A diagnostic and optimisation framework for energy-efficient vision-language model inference.",
+      "year": "2026",
+      "chip": "ICCIT submission",
+      "role": "Lead Engineer and First Author",
+      "cover": "",
+      "tags": [
+        "PyTorch",
+        "Zeus telemetry",
+        "Transformers",
+        "Kaggle T4"
+      ],
+      "facts": [
+        [
+          "Result",
+          "17% energy cut at −0.57pp accuracy"
+        ],
+        [
+          "Models",
+          "Qwen2.5-VL · InternVL3.5 · LLaVA-OneVision · Molmo · GLM-4.1V"
+        ],
+        [
+          "Status",
+          "Phase 4 · ICCIT submission"
+        ]
+      ],
+      "kv": [
+        [
+          "17%",
+          "energy cut at −0.57pp acc."
+        ],
+        [
+          "32.6%",
+          "peak energy reduction"
+        ],
+        [
+          "5",
+          "models benchmarked"
+        ]
+      ],
+      "problem": "Two research streams have been running past each other. Attention-pruning work reports FLOPs, never joules. Energy-measurement work benchmarks models, never pruning methods. Nobody had measured what pruning actually costs or saves on real hardware.",
+      "approach": "EcoVLM measures GPU energy directly with Zeus telemetry under idle-power calibration, then introduces DAP — deferral-based attention pruning, which makes KEEP/DROP/DEFER decisions at three checkpoints based on attention variance instead of a single hard cut.",
+      "bullets": [
+        "Five VLMs: Qwen2.5-VL-7B, InternVL3.5-8B, LLaVA-OneVision-7B, Molmo-7B-D, GLM-4.1V-9B-Thinking",
+        "Uniform NF4 quantisation with float16 compute; 1000-sample VQAv2 subset, seed 42",
+        "Headline metric is joules per correct answer, not raw energy — accuracy loss has to be paid for",
+        "Architecture-gated criterion: variance beats mean (AUC 0.7102 vs 0.6403) on single-pass encoders, neutral-to-harmful on multi-crop ones",
+        "InternVL3.5: 17% energy cut for 0.57pp accuracy. LLaVA-OneVision: 32.6% cut, 28.7% fewer joules per correct answer"
+      ],
+      "stack": "PyTorch · Transformers · bitsandbytes · Zeus · Kaggle T4 · Python",
+      "live": false,
+      "links": [],
+      "card": "Measures and cuts the energy that vision-language models use.",
+      "big": [
+        "32.6%",
+        "peak energy saved"
+      ]
+    },
+    {
+      "id": "wiseup",
+      "zone": "research",
+      "title": "Wise Up or Wear Down?",
+      "sub": "How users respond to AI manipulation over time — inoculation, or habituation?",
+      "year": "2026",
+      "chip": "Analysis complete",
+      "tags": [
+        "HCI",
+        "Study design",
+        "Apps Script",
+        "Statistics"
+      ],
+      "role": "Research Member",
+      "cover": "",
+      "facts": [
+        [
+          "Result",
+          "Recognition 18.8% → 47.5%; compliance flat"
+        ],
+        [
+          "Design",
+          "3-session longitudinal, 33 trials/session"
+        ],
+        [
+          "Status",
+          "Analysis complete"
+        ]
+      ],
+      "kv": [
+        [
+          "18.8→47.5%",
+          "recognition, 4 weeks"
+        ],
+        [
+          "4.7→15%",
+          "recognition–behaviour gap"
+        ],
+        [
+          "33",
+          "trials per session"
+        ]
+      ],
+      "problem": "Conversational AI can flatter, manufacture urgency, apply guilt and quietly expand its own remit. The open question is what repeated exposure does to people: does it inoculate them, or wear them down?",
+      "approach": "Two linked studies — a single-session baseline and a three-session longitudinal design at weeks 0, 2 and 4 — run on a purpose-built web testbed with a four-category manipulation taxonomy grounded in the CDT dark-patterns report and the ChatbotManip taxonomy.",
+      "bullets": [
+        "33 trials per session: 8 manipulative, 24 clean, 1 attention check",
+        "A minimum-read timer gates the recognition buttons so nobody can click through",
+        "Session C was discarded rather than reported — a 5% attention-check pass rate made it unusable",
+        "Week 0 to week 4: recognition rose 18.8% → 47.5% and false positives fell 45.8% → 30%",
+        "Compliance barely moved (42.2% → 45%), so the gap between knowing and resisting widened"
+      ],
+      "stack": "HCI study design · Web testbed · Apps Script · Statistical analysis",
+      "live": false,
+      "links": [],
+      "card": "A four week study of what happens to people exposed to manipulative AI.",
+      "big": [
+        "47.5%",
+        "recognition, week 4"
+      ]
+    },
+    {
+      "id": "phishing",
+      "zone": "research",
+      "title": "Adversarial Phishing Robustness",
+      "sub": "DistilBERT embeddings versus handcrafted-feature fusion under obfuscation attack.",
+      "year": "2026",
+      "chip": "Paper in progress",
+      "tags": [
+        "DistilBERT",
+        "GBDT",
+        "Adversarial ML"
+      ],
+      "role": "Research Member",
+      "cover": "",
+      "facts": [
+        [
+          "Attacks",
+          "Homoglyph · leetspeak · zero-width"
+        ],
+        [
+          "Course",
+          "CSE 4891 Data Mining, UIU"
+        ],
+        [
+          "Status",
+          "Paper in progress"
+        ]
+      ],
+      "kv": [
+        [
+          "3",
+          "attack families"
+        ],
+        [
+          "2",
+          "model architectures compared"
+        ]
+      ],
+      "problem": "Phishing detectors are benchmarked on clean text. Attackers do not send clean text — they send homoglyphs, leetspeak and zero-width characters specifically designed to survive a tokeniser.",
+      "approach": "A head-to-head between DistilBERT embeddings and a handcrafted-feature fusion GBDT meta-classifier, measured not on accuracy but on how far each degrades once the obfuscation is applied.",
+      "bullets": [
+        "Attack families: homoglyph substitution, leetspeak, zero-width injection",
+        "Hybrid feature fusion against a pure-embedding baseline",
+        "CSE 4891 Data Mining term paper, United International University"
+      ],
+      "stack": "DistilBERT · Gradient boosting · Python · Adversarial ML",
+      "live": false,
+      "links": [],
+      "card": "How well detectors hold up when the attacker hides the text.",
+      "big": [
+        "3",
+        "attack families"
+      ]
+    },
+    {
+      "id": "vlmreview",
+      "zone": "research",
+      "title": "Visual Token Pruning - Landscape",
+      "sub": "A survey of 25 pruning methods for vision-language models, organised by signal type.",
+      "year": "2026",
+      "chip": "Feeds EcoVLM",
+      "tags": [
+        "Literature review",
+        "Taxonomy"
+      ],
+      "role": "Lead Researcher",
+      "cover": "",
+      "facts": [
+        [
+          "Finding",
+          "Attention-based is the most saturated branch — 9 of 25"
+        ],
+        [
+          "Gap",
+          "Energy measured on real hardware, not FLOPs proxies"
+        ],
+        [
+          "Status",
+          "Feeds EcoVLM's related work"
+        ]
+      ],
+      "kv": [
+        [
+          "25",
+          "methods catalogued"
+        ],
+        [
+          "6",
+          "signal families"
+        ],
+        [
+          "9",
+          "attention-based — the saturated branch"
+        ]
+      ],
+      "problem": "Before building EcoVLM it was worth knowing what had already been tried. Visual token pruning has produced dozens of methods in a short time, and no shared frame for comparing them.",
+      "approach": "Twenty-five methods organised by the signal each one prunes on: attention, feature similarity and clustering, optimisation, entropy, learned or trained gates, and meta-level approaches.",
+      "bullets": [
+        "Attention-based is the most crowded family — 9 of the 25",
+        "The field is consolidating toward attention-free criteria",
+        "The open gap: energy measured on real hardware rather than inferred from FLOPs",
+        "Delivered as a landscape table feeding EcoVLM's related work"
+      ],
+      "stack": "Literature review · Taxonomy design · Technical writing",
+      "live": false,
+      "links": [],
+      "card": "25 ways to let a model look at fewer image tokens, sorted by signal.",
+      "big": [
+        "25",
+        "methods compared"
+      ]
+    },
+    {
+      "id": "roktonet",
+      "zone": "engineering",
+      "title": "RoktoNet",
+      "sub": "Centralized blood inventory and allocation optimization for Bangladesh.",
+      "year": "2026",
+      "chip": "Live",
+      "tags": [
+        "React",
+        "Flask",
+        "PostgreSQL",
+        "PuLP / CBC",
+        "Docker"
+      ],
+      "role": "Lead Engineer and Project Manager",
+      "cover": "",
+      "facts": [
+        [
+          "Core",
+          "MILP solver: urgency, expiry, distance, fairness"
+        ],
+        [
+          "Stack",
+          "React/Vite · Node/Express · Flask · PostgreSQL · Docker"
+        ],
+        [
+          "Status",
+          "Deployed · Fully functional features for every role"
+        ]
+      ],
+      "kv": [
+        [
+          "8",
+          "core database tables"
+        ],
+        [
+          "551",
+          "thanas mapped"
+        ],
+        [
+          "5",
+          "role dashboards"
+        ]
+      ],
+      "problem": "Every blood app on the market is a donor-finder — a search box over a list of people. But a hospital network short on blood does not have a search problem. It has an allocation problem: a perishable, type-incompatible, time-critical resource has to be distributed across many hospitals and banks that are all short at once.",
+      "approach": "RoktoNet models the whole thing as a mixed-integer program. Compatibility, urgency tier, expiry window, distance and fairness all enter the solver as constraints rather than as sort keys. Donor mobilisation exists only as a fallback path when inventory genuinely cannot cover a request.",
+      "bullets": [
+        "PuLP/CBC solver with urgency weights from 1000 (critical) down to 0.5 (restock)",
+        "fulfillment_path tracks every request through inventory, donor fallback, parallel critical, scheduled reservation or mobilisation",
+        "Four role dashboards: Hospital, Blood Bank, NGO, Donor — plus a shared profile layer",
+        "Trigram fuzzy matching over a canonical 551-entry thana table for donor proximity",
+        "Dockerised across React/Vite, Node/Express, Python/Flask and PostgreSQL on Supabase"
+      ],
+      "stack": "React · Vite · Tailwind · Node · Express · Flask · PuLP/CBC · PostgreSQL · Supabase · Docker",
+      "live": true,
+      "links": [
+        {
+          "label": "Open RoktoNet",
+          "href": "https://roktonet.roktonet.workers.dev"
+        },
+        {
+          "label": "Code",
+          "href": "https://github.com/minhajurRahman02/roktonet"
+        }
+      ],
+      "card": "Decides how blood moves between hospitals and blood banks across Bangladesh.",
+      "big": [
+        "551",
+        "thanas mapped"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "zone": "engineering",
+      "title": "This site",
+      "sub": "One flight through space, drawn live in the browser.",
+      "year": "2026",
+      "chip": "Live",
+      "tags": [
+        "Three.js",
+        "WebGL",
+        "Vite",
+        "Blender"
+      ],
+      "role": "Solo Project",
+      "cover": "",
+      "facts": [
+        [
+          "Stack",
+          "Three.js · WebGL · Vite · Blender"
+        ],
+        [
+          "Detail",
+          "Eighteen scenes on one unbroken camera path"
+        ],
+        [
+          "Status",
+          "Live"
+        ]
+      ],
+      "kv": [
+        [
+          "18",
+          "scenes in one flight"
+        ],
+        [
+          "6",
+          "pages"
+        ],
+        [
+          "1",
+          "WebGL context"
+        ]
+      ],
+      "problem": "The previous version stacked frosted glass over a moving background, so every small movement made the graphics card blur the same picture again and again. It looked good and ran badly.",
+      "approach": "A full rebuild around one 3D world. The six pages are six places on a single flight path, and one eased value moves the camera and the cards together, so they always match the scroll.",
+      "bullets": [
+        "The black hole and the wormhole bend light with solved light paths, stored in small tables",
+        "The glass cards are drawn in the last step of the same picture, from one shared blur",
+        "Picture sharpness adapts to each device. The text never gets softer",
+        "The rusty cockpit computer was modelled and lit in Blender, and it is a working terminal",
+        "Everything has a calm version for people who turn motion down"
+      ],
+      "stack": "Three.js · WebGL · GLSL · Vite · Blender · Vercel",
+      "live": true,
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/minhajurRahman02/Portfolio-Website"
+        }
+      ],
+      "card": "One flight through space, drawn live in the browser.",
+      "big": [
+        "18",
+        "scenes"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "attention-variance",
+      "cover": "",
+      "status": "Draft",
+      "minutes": 8,
+      "topic": "EcoVLM",
+      "title": "Why attention variance beats attention mean, but only on single-pass encoders?",
+      "excerpt": "Variance predicted token importance at AUC 0.7102 against the mean's 0.6403 on Qwen and GLM. On the multi-crop models it was neutral at best and harmful at worst. The architecture decides the criterion, and that turned out to be the whole finding.",
+      "body": []
+    },
+    {
+      "slug": "knowing-vs-doing",
+      "cover": "",
+      "status": "Draft",
+      "minutes": 6,
+      "topic": "HCI",
+      "title": "People learned to spot the manipulation. They complied anyway.",
+      "excerpt": "Over four weeks recognition more than doubled and false positives fell. Compliance moved by three points. The gap between knowing and doing widened from 4.7% to 15%, which is not the story anyone wanted to find.",
+      "body": []
+    },
+    {
+      "slug": "not-a-search-problem",
+      "cover": "",
+      "status": "Draft",
+      "minutes": 11,
+      "topic": "Optimisation",
+      "title": "A blood bank is not a search problem",
+      "excerpt": "Every donor app treats scarcity as a matching problem. It is an allocation problem, and once expiry dates and type compatibility enter the constraints, the honest formulation is a mixed-integer program, not a sorted list.",
+      "body": []
+    }
+  ],
+  "education": [
+    {
+      "flag": "Expected",
+      "note": "Research: energy-efficient VLM inference (Thesis) · Manipulative AI · Phishing Robustness · IDS · Multimodal TB Detection · Optimization",
+      "result": "",
+      "degree": "BSc in Computer Science & Engineering",
+      "school": "United International University (UIU)",
+      "years": "2022 to 2027",
+      "certificate": "",
+      "description": ""
+    },
+    {
+      "flag": "",
+      "note": "",
+      "result": "GPA 5.00 / 5.00",
+      "degree": "Higher Secondary Certificate",
+      "school": "St. Joseph Higher Secondary School · Science",
+      "years": "2021",
+      "certificate": "",
+      "description": ""
+    },
+    {
+      "flag": "",
+      "note": "",
+      "result": "GPA 5.00 / 5.00",
+      "degree": "Secondary School Certificate",
+      "school": "Jatrabari Ideal School & College · Science",
+      "years": "2019",
+      "certificate": "",
+      "description": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Video Editor, remote contract",
+      "place": "Urban Phulkari, California, USA",
+      "years": "Jan 2021 to Oct 2026",
+      "text": "Edited wedding films and visual stories for a California-based client, delivering more than 50 projects remotely with Premiere Pro, After Effects and DaVinci Resolve."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Programming Languages",
+      "items": [
+        "C / C++",
+        "Python",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Assembly"
+      ],
+      "usedIn": [
+        "EcoVLM",
+        "RoktoNet",
+        "Phishing Robustness"
+      ]
+    },
+    {
+      "title": "Web Development",
+      "items": [
+        "React + Vite",
+        "Node / Express",
+        "Tailwind",
+        "REST APIs",
+        "HTML / CSS"
+      ],
+      "usedIn": [
+        "RoktoNet",
+        "HCI web testbed",
+        "This site"
+      ]
+    },
+    {
+      "title": "Machine Learning",
+      "items": [
+        "PyTorch",
+        "Transformers",
+        "Scikit-learn",
+        "Pandas / NumPy",
+        "Quantization"
+      ],
+      "usedIn": [
+        "EcoVLM",
+        "Phishing Robustness",
+        "IDS",
+        "TB Detection"
+      ]
+    },
+    {
+      "title": "Databases",
+      "items": [
+        "PostgreSQL",
+        "Supabase",
+        "MySQL",
+        "MongoDB",
+        "Schema design"
+      ],
+      "usedIn": [
+        "RoktoNet Database"
+      ]
+    },
+    {
+      "title": "Optimization",
+      "items": [
+        "MILP modelling",
+        "PuLP",
+        "CBC solver",
+        "Constraint design"
+      ],
+      "usedIn": [
+        "RoktoNet allocation engine"
+      ]
+    },
+    {
+      "title": "Research Methods",
+      "items": [
+        "Experiment design",
+        "Statistical analysis",
+        "IEEE writing",
+        "Literature review"
+      ],
+      "usedIn": [
+        "EcoVLM",
+        "Wise Up or Wear Down?",
+        "Phishing Robustness",
+        "IDS",
+        "TB Detection"
+      ]
+    },
+    {
+      "title": "Infrastructure",
+      "items": [
+        "Docker",
+        "Git / GitHub",
+        "Linux",
+        "Render",
+        "Cloudflare Workers"
+      ],
+      "usedIn": [
+        "RoktoNet deployment"
+      ]
+    },
+    {
+      "title": "Design & Media",
+      "items": [
+        "Figma",
+        "Photoshop",
+        "Premiere Pro",
+        "After Effects"
+      ],
+      "usedIn": [
+        "Personal & Professional video work",
+        "Project presentations"
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "id": "traveling",
+      "title": "Traveling"
+    },
+    {
+      "id": "photography",
+      "title": "Photography & Videography"
+    },
+    {
+      "id": "editing",
+      "title": "Video Editing"
+    },
+    {
+      "id": "gaming",
+      "title": "Gaming"
+    },
+    {
+      "id": "cinema",
+      "title": "Movies & Music"
+    },
+    {
+      "id": "reading",
+      "title": "Reading"
+    },
+    {
+      "id": "swimming",
+      "title": "Swimming"
+    },
+    {
+      "id": "food",
+      "title": "Trying New Foods"
+    },
+    {
+      "id": "teaching",
+      "title": "Teaching & Mentorship"
+    }
+  ],
+  "about": [
+    "I'm a curious, analytical, and creative problem-solver driven by a simple principle: watch, learn, and evolve. My passion for computers led me to Computer Science and Engineering, where I found the opportunity to turn curiosity into practical solutions. Today, my interests lie at the intersection of software engineering and machine learning research, with a growing focus on AI, deep learning, and vision-language models.",
+    "I enjoy combining research with hands-on development to tackle real-world challenges. As the lead engineer and project manager of Roktonet, I worked on a centralized blood inventory and allocation platform for Bangladesh, including the challenge of building a blood-unit allocation engine using mixed-integer linear programming. In EcoVLM, I took on the roles of lead researcher and first author, contributing to the development of DAP (Deferred-based Adaptive Pruning), a method explored for improving the efficiency of vision-language models. Both projects reflect my interest in building systems that are not only technically sound but also meaningful in practice.",
+    "Beyond technical work, I value leadership, thoughtful decision-making, and effective teamwork. Outside the world of code and research, I enjoy travelling, video editing, photography, visual storytelling, gaming, and sports. I'm continually refining my skills, expanding my perspective, and working toward becoming a software engineer, AI researcher, and entrepreneur who makes my journey in CSE count."
+  ],
+  "stops": [
+    {
+      "page": "home",
+      "label": "Home",
+      "layout": "",
+      "cards": [
+        {
+          "type": "hero",
+          "title": "MD Minhajur Rahman",
+          "text": "Computer science student in Dhaka, working on vision-language models that use less energy, and on software people can rely on.",
+          "buttons": [
+            {
+              "label": "See the work",
+              "go": "work",
+              "main": true
+            },
+            {
+              "label": "Get in touch",
+              "go": "contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "home",
+      "label": "Numbers",
+      "layout": "",
+      "cards": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "4",
+              "label": "active projects"
+            },
+            {
+              "value": "2",
+              "label": "papers in progress"
+            },
+            {
+              "value": "32%",
+              "label": "peak energy saved, EcoVLM"
+            },
+            {
+              "value": "551",
+              "label": "thanas mapped, RoktoNet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "home",
+      "label": "Focus",
+      "layout": "right",
+      "cards": [
+        {
+          "type": "text",
+          "title": "Research and engineering",
+          "text": "Lead engineer of RoktoNet, a blood inventory and allocation platform for Bangladesh. Lead researcher and first author of EcoVLM."
+        }
+      ]
+    },
+    {
+      "page": "home",
+      "label": "Next page",
+      "layout": "",
+      "cards": [
+        {
+          "type": "text",
+          "title": "Next: Work",
+          "text": "Keep scrolling and you fly through the wormhole."
+        }
+      ]
+    },
+    {
+      "page": "work",
+      "label": "Work",
+      "layout": "grid",
+      "cards": [
+        {
+          "type": "project",
+          "ref": "roktonet"
+        },
+        {
+          "type": "project",
+          "ref": "ecovlm"
+        }
+      ]
+    },
+    {
+      "page": "work",
+      "label": "More work",
+      "layout": "grid",
+      "cards": [
+        {
+          "type": "project",
+          "ref": "wiseup"
+        },
+        {
+          "type": "project",
+          "ref": "phishing"
+        }
+      ]
+    },
+    {
+      "page": "work",
+      "label": "More work",
+      "layout": "grid",
+      "cards": [
+        {
+          "type": "project",
+          "ref": "vlmreview"
+        },
+        {
+          "type": "project",
+          "ref": "portfolio"
+        }
+      ]
+    },
+    {
+      "page": "about",
+      "label": "About",
+      "layout": "pair",
+      "cards": [
+        {
+          "type": "about",
+          "title": "About",
+          "text": "I'm a curious, analytical and creative problem solver driven by a simple principle: watch, learn, and evolve."
+        },
+        {
+          "type": "photos"
+        }
+      ]
+    },
+    {
+      "page": "about",
+      "label": "Education and experience",
+      "layout": "",
+      "cards": [
+        {
+          "type": "path",
+          "title": "Education and experience"
+        }
+      ]
+    },
+    {
+      "page": "about",
+      "label": "Skills",
+      "layout": "",
+      "cards": [
+        {
+          "type": "skills",
+          "title": "Skills"
+        }
+      ]
+    },
+    {
+      "page": "blog",
+      "label": "Blog",
+      "layout": "lead",
+      "cards": [
+        {
+          "type": "text",
+          "page": true,
+          "title": "Blog",
+          "text": "Working notes from the research, written as I go."
+        },
+        {
+          "type": "post",
+          "ref": "attention-variance"
+        }
+      ]
+    },
+    {
+      "page": "blog",
+      "label": "Posts",
+      "layout": "grid",
+      "cards": [
+        {
+          "type": "post",
+          "ref": "knowing-vs-doing"
+        },
+        {
+          "type": "post",
+          "ref": "not-a-search-problem"
+        }
+      ]
+    },
+    {
+      "page": "interests",
+      "label": "Interests",
+      "layout": "right",
+      "cards": [
+        {
+          "type": "text",
+          "page": true,
+          "title": "Interests",
+          "text": "What I do outside the lab."
+        }
+      ]
+    },
+    {
+      "page": "interests",
+      "label": "Interests, first part",
+      "layout": "",
+      "cards": [
+        {
+          "type": "interests",
+          "from": 0,
+          "to": 5
+        }
+      ]
+    },
+    {
+      "page": "interests",
+      "label": "Interests, second part",
+      "layout": "",
+      "cards": [
+        {
+          "type": "interests",
+          "from": 5,
+          "to": 9
+        }
+      ]
+    },
+    {
+      "page": "contact",
+      "label": "Contact",
+      "layout": "",
+      "cards": [
+        {
+          "type": "contact",
+          "title": "Contact",
+          "text": "Open to projects and research collaboration."
+        }
+      ]
+    },
+    {
+      "page": "contact",
+      "label": "Time near the black hole",
+      "layout": "right",
+      "cards": [
+        {
+          "type": "time",
+          "title": "Time runs slower here",
+          "text": "For someone hovering at the bright inner edge of this disk, one hour is about 77 minutes in Dhaka."
+        }
+      ]
+    },
+    {
+      "page": "contact",
+      "label": "Say hello",
+      "layout": "",
+      "cards": [
+        {
+          "type": "hello",
+          "title": "Say hello",
+          "text": "Research collaboration, engineering work, or a question about any of the above."
+        }
+      ]
+    }
+  ]
+}

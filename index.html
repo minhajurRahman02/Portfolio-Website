@@ -1,34 +1,38 @@
-<!doctype html>
-<html lang="en" data-theme="dark" style="color-scheme: dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Md Minhajur Rahman</title>
-    <meta name="description" content="CSE at United International University. Energy-efficient vision-language model inference, optimisation systems for healthcare logistics, and research on how people respond to manipulative AI." />
-    <meta name="theme-color" content="#06060F" />
-    <!-- dark only: stops browsers/OS (and auto-dark extensions) restyling the page -->
-    <meta name="color-scheme" content="only dark" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Md Minhajur Rahman" />
-    <meta property="og:description" content="ML research, optimisation systems, and HCI. EcoVLM · RoktoNet · Wise Up or Wear Down?" />
-    <meta property="og:image" content="/images/og.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>
-      <div style="padding:48px;font:16px system-ui;color:#F3F2FA;background:#06060F">
-        <h1>Md Minhajur Rahman</h1>
-        <p>This portfolio needs JavaScript for its motion layer.
-           Reach me at <a href="mailto:rminhajur02@gmail.com" style="color:#2FDAF0">rminhajur02@gmail.com</a>.</p>
-      </div>
-    </noscript>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" class="flat">
+<head>
+<meta charset="utf-8">
+<!--head-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020203">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/f-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/boot.js"></script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="track"></div>
+<nav class="bar" aria-label="Pages"><button id="mapb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 17.5C7.5 9 10.5 17 13.5 11S18 6.5 20 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.5 2.6" stroke-linecap="round"/><circle cx="4" cy="17.5" r="2.3" fill="currentColor"/><circle cx="12.2" cy="13.2" r="1.8" fill="currentColor"/><circle cx="20" cy="6.5" r="2.6" fill="currentColor"/></svg>Star map</button><!--nav--><button id="termb" aria-haspopup="dialog">Terminal</button></nav>
+<!--file-->
+<main id="stage">
+<!--stops-->
+</main>
+<div class="meter"><span id="fps" class="dev"></span><span class="res dev" id="res"></span><button id="q" class="dev" title="Change quality">Quality: <span id="qv">auto</span></button><button id="snd" aria-pressed="false">Sound: <span id="sv">off</span></button><button id="sky">Clear<span class="w"> the sky</span></button><button id="st" class="dev">Speed test</button></div>
+<details class="cred"><summary>Credits</summary><p>Earth: NASA. The Moon: NASA's Scientific Visualization Studio. Io, Europa, Ganymede, Callisto and Titan: NASA/JPL. Ice moon and Iapetus: NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute. Milky Way: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_360_equirectangular_rendering_with_foreground_stars_removed.png" target="_blank" rel="noopener">Kevinmloch</a>, from ESA/Gaia/DPAC data, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, resized and recoloured. Type: Anek, by Ek Type. Terminal type: VT323, by Peter Hull. Panel lettering: Saira Stencil One, by Omnibus-Type, and Barlow Condensed, by Jeremy Tribby. The old computer, the ship, the probe, the giants, the rocks, the comet, the star and the black hole were made for this site.</p></details>
+<div id="ask" class="card" role="group" aria-labelledby="askt" hidden><h2 id="askt">Play the sound of space?</h2><p>A low hum and a slow organ, far away. You can switch it at any time.</p><div class="btns"><button class="btn go" data-s="1">With sound</button><button class="btn" data-s="0">Without sound</button></div></div>
+<p id="hint" aria-live="polite"></p>
+<dialog id="map" aria-label="Star map"><p class="mh">Choose a world to fly to</p><button class="btn" id="mapx">Close map</button>
+<button class="node" data-p="home"><b>Home</b><span>Earth and the wormhole</span></button><button class="node" data-p="work"><b>Work</b><span>The ringed giant</span></button><button class="node" data-p="about"><b>About</b><span>Ice moon and comet</span></button><button class="node" data-p="blog"><b>Blog</b><span>Asteroids and an eclipse</span></button><button class="node" data-p="interests"><b>Interests</b><span>The star and its moons</span></button><button class="node" data-p="contact"><b>Contact</b><span>The black hole</span></button></dialog>
+<dialog id="term" aria-label="Old ship computer"><input id="tin" type="text" aria-label="Type a command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><div id="tlog" role="log" aria-live="polite"></div><button class="btn" id="tup">Stand up</button><div id="tips"></div><div id="pad" hidden><div><button data-k="ArrowUp" class="up" aria-label="Up">Up</button><button data-k="ArrowLeft" class="lf" aria-label="Left">Left</button><button data-k="ArrowDown" aria-label="Down">Down</button><button data-k="ArrowRight" aria-label="Right">Right</button></div><div class="act"><button data-k="Escape">Leave</button><button data-k="Enter">Enter</button></div></div></dialog>
+<dialog id="spd" aria-labelledby="spdh"><h2 id="spdh"></h2><p id="spdi"></p><p id="spdi2">Longest is the slowest single frame. Width is the sharpness the 3D picture ran at.</p><table><thead><tr><th>Scene</th><th>fps</th><th>Longest</th><th>Width</th></tr></thead><tbody id="spdt"></tbody></table><div class="btns"><button class="btn go" id="spdc">Copy result</button><button class="btn" id="spdx">Close</button></div></dialog>
+<dialog id="file" class="pane" aria-label="Details"><button class="btn shut">Close</button><div class="scroll" tabindex="-1"></div></dialog>
+<dialog id="say" class="pane" aria-labelledby="sayh"><button class="btn shut">Close</button><form class="scroll" novalidate><h2 id="sayh">Write a message</h2>
+<div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+<div class="fld"><label for="f-mail">Your email</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="180" aria-describedby="e-mail"><p class="err" id="e-mail"></p></div>
+<div class="fld"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" maxlength="5000" aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
+<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="btns"><button class="btn go" type="submit">Send message</button></div><p id="sent" role="status"></p></form></dialog>
+<div id="load" role="status"><div><span id="msg">Loading the flight</span><i></i></div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>
