@@ -1,0 +1,28 @@
+// file sizes in bytes, for the loading bar
+export const SIZES = {
+  "body.mesh.json": 185998,
+  "callisto.jpg": 377206,
+  "con-base.webp": 611884,
+  "con-light.jpg": 719956,
+  "con-mask.jpg": 1463965,
+  "console.mesh.json": 452390,
+  "day.jpg": 1274050,
+  "europa.jpg": 356633,
+  "ganymede.jpg": 228188,
+  "giant.jpg": 814406,
+  "ground.jpg": 570596,
+  "hull.png": 160784,
+  "iapetus.jpg": 374901,
+  "ice.jpg": 758208,
+  "io.jpg": 317307,
+  "keys.json": 3735,
+  "mask.jpg": 2395025,
+  "moon.jpg": 1685157,
+  "noise.png": 279690,
+  "probe.mesh.json": 50798,
+  "ring.mesh.json": 297042,
+  "ring.png": 3527,
+  "sky.jpg": 853456,
+  "titan.jpg": 217674,
+  "topo.jpg": 118302
+};

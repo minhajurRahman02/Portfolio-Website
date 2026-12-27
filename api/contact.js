@@ -11,13 +11,20 @@ const hits = new Map();
 const WINDOW = 10 * 60 * 1000;
 const MAX = 5;
 
+const HOUR_MAX = 40; // everyone together, per instance: a flood from many addresses stops here
+let hour = [];
+
 function tooMany(ip) {
   const now = Date.now();
+  hour = hour.filter((t) => now - t < 3600e3);
+  if (hour.length >= HOUR_MAX) return true;
   const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
   list.push(now);
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear(); // crude ceiling, a cold start resets it anyway
-  return list.length > MAX;
+  if (list.length > MAX) return true;
+  hour.push(now);
+  return false;
 }
 
 /* Only this site's own pages may post here. A browser always sends Origin on
@@ -92,8 +99,11 @@ export default async function handler(req, res) {
   if (!MAIL.test(email)) return res.status(400).json({ error: 'That email address looks wrong' });
   if (message.length < 6) return res.status(400).json({ error: 'Message is too short' });
 
+  if ((message.match(/https?:\/\//gi) || []).length > 3) return res.status(400).json({ error: 'Please use at most three links' });
+  if (!(Number(body.took) >= 2500)) return res.status(400).json({ error: 'That was very quick. Please press Send once more' });
+
   const ip = clientIp(req);
-  if (tooMany(ip)) return res.status(429).json({ error: 'Too many messages — try again later' });
+  if (tooMany(ip)) return res.status(429).json({ error: 'Too many messages. Please try again later' });
 
   const payload = {
     sender: { email: from, name: process.env.CONTACT_FROM_NAME || 'Portfolio' },
